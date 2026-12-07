@@ -1,3 +1,4 @@
+Save the code below directly as index.html (also note that the .ics line-break syntax .join('\r\n') has been restored so it stays valid when copied):
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -510,6 +511,15 @@
       <p class="eyebrow">Wedding Ceremonies</p>
       <h2 class="serif-heading">Hold to Reveal</h2>
 
+      <button type="button" class="hold-btn" data-target="reveal-engagement">
+        <span class="hold-fill"></span>
+        <span>&#9829; Hold to Reveal Engagement Ceremony &#9829;</span>
+      </button>
+      <div class="reveal-detail" id="reveal-engagement">
+        <strong>Engagement Ceremony</strong> &mdash; Tue, Jan 26, 2027 &bull; 12:00 PM<br />
+        Shri Balkrishna Mangalam, Arni Road, Yavatmal
+      </div>
+
       <button type="button" class="hold-btn" data-target="reveal-haldi">
         <span class="hold-fill"></span>
         <span>&#9829; Hold to Reveal Haldi &#9829;</span>
@@ -533,14 +543,21 @@
       <h2 class="serif-heading">Program Timeline</h2>
 
       <div class="timeline-item">
-        <div class="timeline-when">01 &bull; &#127803; Tue, Jan 26, 2027 &bull; Evening Onwards</div>
+        <div class="timeline-when">01 &bull; &#128141; Tue, Jan 26, 2027 &bull; 12:00 PM</div>
+        <div class="timeline-title">Engagement Ceremony</div>
+        <div class="timeline-when" style="color: var(--text-muted);">Shri Balkrishna Mangalam, Arni Road, Yavatmal</div>
+        <p class="timeline-desc">Join us on Tuesday, 26th Jan 2027 at 12:00 PM for the engagement ceremony.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-when">02 &bull; &#127803; Tue, Jan 26, 2027 &bull; Evening Onwards</div>
         <div class="timeline-title">Haldi</div>
         <div class="timeline-when" style="color: var(--text-muted);">Shri Balkrishna Mangalam, Arni Road, Yavatmal</div>
         <p class="timeline-desc">Join us on Tuesday, 26th Jan 2027 for the auspicious Haldi ceremony.</p>
       </div>
 
       <div class="timeline-item">
-        <div class="timeline-when">02 &bull; &#128330; Wed, Jan 27, 2027 &bull; 10:05 AM</div>
+        <div class="timeline-when">03 &bull; &#128330; Wed, Jan 27, 2027 &bull; 10:05 AM</div>
         <div class="timeline-title">Wedding Ceremony</div>
         <div class="timeline-when" style="color: var(--text-muted);">Shri Balkrishna Mangalam, Arni Road, Wadgaon Road, Yavatmal</div>
         <p class="timeline-desc">Your gracious presence is requested on Wednesday, 27th Jan 2027 at 10:05 AM to bless the couple.</p>
@@ -852,3 +869,4 @@
   </script>
 </body>
 </html>
+
