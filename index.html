@@ -6,7 +6,7 @@
   <title>Nitin &amp; Akanksha - Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-blush: #f9eff1;
@@ -55,16 +55,7 @@
       backdrop-filter: blur(6px);
     }
 
-    .music-track {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 0.95rem;
-      color: var(--burgundy-deep);
-      max-width: 170px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+
 
     .music-btn {
       background: var(--burgundy);
@@ -120,13 +111,90 @@
     }
 
     .cover {
-      min-height: 86vh;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      min-height: 100vh;
+      min-height: 100svh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 40px 20px;
       text-align: center;
+      background: linear-gradient(180deg, #fcf2f4 0%, #f6e1e7 100%);
+    }
+
+    #tulip-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      display: block;
+      pointer-events: none;
+    }
+
+    .cover-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 28px;
+    }
+
+    .cover-content::before {
+      content: "";
+      position: absolute;
+      inset: -14% -22%;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(252, 243, 245, 0.95) 0%, rgba(252, 243, 245, 0.86) 42%, rgba(252, 243, 245, 0) 70%);
+    }
+
+    .page-two,
+    .page-five {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(84px, 15vh, 150px) 28px;
+      background: linear-gradient(180deg, #f8e7eb 0%, #f3d8e0 100%);
+    }
+
+    #rose-canvas,
+    #flora-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      display: block;
+      pointer-events: none;
+    }
+
+    .page-two-inner,
+    .page-five-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .page-two-inner .card,
+    .page-five-inner .card {
+      margin-bottom: 0;
+      background: rgba(255, 253, 253, 0.93);
+      box-shadow: 0 16px 40px rgba(89, 17, 34, 0.14);
+    }
+
+    .page-five {
+      background: linear-gradient(180deg, #fdf6f0 0%, #f7e6e8 55%, #e8efe7 100%);
     }
 
     .monogram-ring {
@@ -426,11 +494,60 @@
 
     .response-item strong { color: var(--burgundy-deep); }
     .footer-sign { margin-top: 28px; text-align: center; }
+
+    /* flower pages: lily, tuberose, jasmine */
+    .page-bloom { position: relative; overflow: hidden; isolation: isolate; display: flex; justify-content: center; padding: clamp(130px, 20vh, 190px) 28px; }
+    .page-bloom > canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; pointer-events: none; }
+    .bloom-inner { position: relative; z-index: 2; width: 100%; max-width: 500px; }
+    .bloom-inner .card { background: rgba(255, 253, 253, 0.93); box-shadow: 0 16px 40px rgba(89, 17, 34, 0.14); }
+    .bloom-inner > .card:last-child { margin-bottom: 0; }
+    #page-lily { background: linear-gradient(180deg, #f3d8e0 0%, #fbeff2 55%, #fdf6f0 100%); }
+    #page-tuberose { background: linear-gradient(180deg, #e8efe7 0%, #f4f1ec 50%, #f6ecee 100%); }
+    #page-jasmine { background: linear-gradient(180deg, #f6ecee 0%, #f9eaee 50%, #f3d8e0 100%); }
+
+    /* glossy, elegant borders: champagne-gold and rose with a slow light sweep */
+    .card, .time-box, .timeline-item, .scratch-wrap, .response-item { position: relative; }
+    .card, .time-box, .timeline-item, .music-bar, .scratch-wrap, .response-item { border-color: transparent; }
+    .card::before, .time-box::before, .timeline-item::before, .music-bar::before, .scratch-wrap::before, .response-item::before {
+      content: ""; position: absolute; inset: -1px; padding: 1.5px; border-radius: inherit; pointer-events: none; z-index: 3;
+      background: linear-gradient(115deg, #b98a4a 0%, #f6e3b8 14%, #d9a9b4 30%, #fffaf0 44%, #c99a55 58%, #eec9d2 74%, #f8e7c2 88%, #b98a4a 100%);
+      background-size: 260% 100%;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+      animation: border-sheen 9s ease-in-out infinite;
+    }
+    .time-box::before, .timeline-item::before, .scratch-wrap::before, .response-item::before { padding: 1px; }
+    .card {
+      box-shadow: 0 14px 34px rgba(89, 17, 34, 0.1), 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 -1px 0 rgba(201, 154, 85, 0.18) inset;
+    }
+    .card::after {
+      content: ""; position: absolute; inset: 1px; border-radius: inherit; pointer-events: none;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 14%);
+      -webkit-mask: linear-gradient(#000 0 0) top / 100% 18px no-repeat;
+      mask: linear-gradient(#000 0 0) top / 100% 18px no-repeat;
+    }
+    /* clipped or element-only boxes get a matching gold edge and soft shine */
+    .hold-btn, .btn-secondary { border-color: #d3ad72; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 4px 12px rgba(185, 138, 74, 0.18); }
+    input, select, textarea { border-color: #dcc08f; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset; }
+    input:focus, select:focus, textarea:focus { border-color: #b98a4a; box-shadow: 0 0 0 3px rgba(201, 154, 85, 0.22); outline: none; }
+    @keyframes border-sheen { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+    @media (prefers-reduced-motion: reduce) { [class]::before { animation: none; } }
+
+    /* page 1: bold lead-in and date, glossy gold monogram ring */
+    .cover .eyebrow, .cover .date-pill { font-weight: 700; color: var(--burgundy-deep); }
+    .monogram-ring {
+      width: 196px; height: 196px; border: none; background: none; margin: 14px auto 18px;
+      filter: drop-shadow(0 8px 14px rgba(122, 28, 50, 0.22));
+    }
+    .monogram-ring svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .mg-glint { transform-origin: 100px 100px; animation: mg-spin 7s linear infinite; }
+    @keyframes mg-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .mg-glint { animation: none; } }
   </style>
 </head>
 <body>
   <div class="music-bar" role="region" aria-label="Background Music">
-    <span class="music-track" id="music-label">&#9835; Ullam Paadum</span>
     <button type="button" class="music-btn" id="toggle-music-btn">Play</button>
   </div>
 
@@ -441,22 +558,68 @@
   </audio>
 
   <section class="cover" id="cover">
+    <canvas id="tulip-canvas" aria-hidden="true"></canvas>
+    <div class="cover-content">
     <p class="eyebrow">The Wedding Of</p>
-    <div class="monogram-ring" aria-hidden="true">
-      <div class="monogram">
-        <span>N</span>
-        <span class="amp">&amp;</span>
-        <span>A</span>
-      </div>
+    <div class="monogram-ring" role="img" aria-label="A and N monogram">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="mg-gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#b98a4a"/><stop offset=".25" stop-color="#f6e3b8"/><stop offset=".5" stop-color="#c99a55"/><stop offset=".75" stop-color="#fff3d2"/><stop offset="1" stop-color="#a97a3c"/>
+          </linearGradient>
+          <linearGradient id="mg-letter" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a2f4a"/><stop offset=".5" stop-color="#6e1a2f"/><stop offset="1" stop-color="#8a2a42"/></linearGradient>
+          <radialGradient id="mg-gloss" cx=".3" cy=".22" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".45" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          <filter id="mg-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+          <filter id="mg-soft"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#7a1c32" flood-opacity=".25"/></filter>
+        </defs>
+        <g filter="url(#mg-blur)">
+          <ellipse cx="100" cy="102" rx="84" ry="80" fill="#f8d9e0"/>
+          <ellipse cx="78" cy="84" rx="50" ry="40" fill="#f4bfcd" opacity=".7"/>
+          <ellipse cx="128" cy="124" rx="48" ry="38" fill="#f7cdd8" opacity=".8"/>
+          <ellipse cx="62" cy="130" rx="34" ry="24" fill="#fbe6ea" opacity=".9"/>
+        </g>
+        <circle cx="100" cy="100" r="86" fill="url(#mg-gloss)"/>
+        <circle cx="100" cy="100" r="88" fill="none" stroke="url(#mg-gold)" stroke-width="2.6"/>
+        <circle cx="100" cy="100" r="83.5" fill="none" stroke="#e9cf9c" stroke-width=".7" opacity=".8"/>
+        <circle class="mg-glint" cx="100" cy="100" r="88" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="46 507" opacity=".9"/>
+        <g fill="#d9a84f" opacity=".9">
+          <circle cx="30" cy="62" r="1.6"/><circle cx="38" cy="54" r="1"/><circle cx="26" cy="72" r="1.1"/><circle cx="44" cy="46" r="1.3"/><circle cx="22" cy="118" r="1.4"/><circle cx="30" cy="128" r="1"/><circle cx="170" cy="138" r="1.5"/><circle cx="176" cy="126" r="1"/><circle cx="160" cy="150" r="1.2"/><circle cx="46" cy="152" r="1.1"/><circle cx="58" cy="106" r="1"/><circle cx="72" cy="112" r="1.2"/>
+        </g>
+        <path d="M46 112 C70 98 96 108 118 94" fill="none" stroke="#d9a84f" stroke-width="2" stroke-linecap="round" stroke-dasharray="1.5 3.5" opacity=".75"/>
+        <g filter="url(#mg-soft)" fill="url(#mg-letter)" stroke="url(#mg-letter)" stroke-linecap="round">
+          <!-- A: hairline left leg, heavy right leg, hairline bar and serifs -->
+          <path d="M77 36 L44 138" fill="none" stroke-width="1.6"/>
+          <polygon points="75,35 86,38 113,138 100,138" stroke="none"/>
+          <path d="M36 138 H56 M91 138 H123" fill="none" stroke-width="1.7"/>
+          <path d="M96 106 H58 C42 104 28 114 33 128 C38 140 62 138 78 128" fill="none" stroke-width="1.3"/>
+          <!-- N: hairline stems, heavy diagonal -->
+          <path d="M108 74 V146 M158 74 V146" fill="none" stroke-width="1.6"/>
+          <polygon points="103,73 115,73 163,146 151,146" stroke="none"/>
+          <path d="M100 73 H120 M148 73 H168 M98 146 H118" fill="none" stroke-width="1.6"/>
+        </g>
+        <path d="M137 120 C141 134 148 142 147 154 C146 162 144 166 146 172" fill="none" stroke="#7a8a5c" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M143 140 q10 -4 14 -12 q-10 0 -14 12z M147 158 q-9 -2 -13 -10 q10 -1 13 10z" fill="#6f9a79"/>
+        <g transform="translate(131 112) rotate(-35)">
+          <g fill="#f0a0b6" stroke="#d9758f" stroke-width=".5">
+            <ellipse cx="0" cy="-8" rx="4.2" ry="8"/><ellipse cx="0" cy="-8" rx="4.2" ry="8" transform="rotate(60)"/><ellipse cx="0" cy="-8" rx="4.2" ry="8" transform="rotate(120)"/><ellipse cx="0" cy="-8" rx="4.2" ry="8" transform="rotate(180)"/><ellipse cx="0" cy="-8" rx="4.2" ry="8" transform="rotate(240)"/>
+          </g>
+          <circle r="2.4" fill="#f6d27a"/>
+        </g>
+        <circle cx="149" cy="128" r="3" fill="#e98aa4"/>
+      </svg>
     </div>
     <h1 class="script-title">Nitin &amp; Akanksha</h1>
     <p class="date-pill">27 &middot; 01 &middot; 2027</p>
     <button type="button" class="btn-primary" id="open-btn">Tap to Open Invitation</button>
-    <p class="sound-note">Best experienced with sound on &bull; Ullam Paadum</p>
+    <p class="sound-note">Best experienced with sound on</p>
+    </div>
   </section>
 
-  <main class="container locked" id="invitation-body">
-    <section class="card">
+  <main id="invitation-body">
+    <section class="page-two" id="page-two">
+      <canvas id="rose-canvas" aria-hidden="true"></canvas>
+      <div class="page-two-inner">
+    <section class="card page-two-card">
       <p class="eyebrow">Shubh Vivah</p>
       <p class="sound-note" style="margin-top: 0; margin-bottom: 18px;">
         We are honored to welcome you to the wedding ceremony of
@@ -480,7 +643,12 @@
 
       <a href="#scratch-section" class="btn-secondary">Scroll</a>
     </section>
+      </div>
+    </section>
 
+    <section class="page-bloom" id="page-lily">
+      <canvas id="lily-canvas" aria-hidden="true"></canvas>
+      <div class="bloom-inner">
     <section class="card" id="scratch-section">
       <h2 class="serif-heading">Scratch to Reveal</h2>
       <div class="scratch-wrap">
@@ -505,17 +673,31 @@
         <div class="time-box"><div class="time-num" id="cd-secs">--</div><div class="time-label">Seconds</div></div>
       </div>
     </section>
+    </div>
+    </section>
 
-    <section class="card">
+    <section class="page-five" id="page-five">
+      <canvas id="flora-canvas" aria-hidden="true"></canvas>
+      <div class="page-five-inner">
+    <section class="card page-five-card">
       <p class="eyebrow">Wedding Ceremonies</p>
       <h2 class="serif-heading">Hold to Reveal</h2>
+
+      <button type="button" class="hold-btn" data-target="reveal-engagement">
+        <span class="hold-fill"></span>
+        <span>&#9829; Hold to Reveal Engagement Ceremony &#9829;</span>
+      </button>
+      <div class="reveal-detail" id="reveal-engagement">
+        <strong>Engagement Ceremony</strong> &mdash; Tue, Jan 26, 2027 &bull; 12:00 PM<br />
+        Shri Balkrishna Mangalam, Arni Road, Yavatmal
+      </div>
 
       <button type="button" class="hold-btn" data-target="reveal-haldi">
         <span class="hold-fill"></span>
         <span>&#9829; Hold to Reveal Haldi &#9829;</span>
       </button>
       <div class="reveal-detail" id="reveal-haldi">
-        <strong>Haldi</strong> &mdash; Tue, Jan 26, 2027 &bull; Evening Onwards<br />
+        <strong>Haldi</strong> &mdash; Tue, Jan 26, 2027 &bull; 4:00 PM<br />
         Shri Balkrishna Mangalam, Arni Road, Yavatmal
       </div>
 
@@ -528,25 +710,42 @@
         Shri Balkrishna Mangalam, Arni Road, Wadgaon Road, Yavatmal
       </div>
     </section>
+      </div>
+    </section>
 
+    <section class="page-bloom" id="page-tuberose">
+      <canvas id="tuberose-canvas" aria-hidden="true"></canvas>
+      <div class="bloom-inner">
     <section class="card">
       <h2 class="serif-heading">Program Timeline</h2>
 
       <div class="timeline-item">
-        <div class="timeline-when">01 &bull; &#127803; Tue, Jan 26, 2027 &bull; Evening Onwards</div>
+        <div class="timeline-when">01 &bull; &#128141; Tue, Jan 26, 2027 &bull; 12:00 PM</div>
+        <div class="timeline-title">Engagement Ceremony</div>
+        <div class="timeline-when" style="color: var(--text-muted);">Shri Balkrishna Mangalam, Arni Road, Yavatmal</div>
+        <p class="timeline-desc">Join us on Tuesday, 26th Jan 2027 at 12:00 PM for the engagement ceremony.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-when">02 &bull; &#127803; Tue, Jan 26, 2027 &bull; 4:00 PM</div>
         <div class="timeline-title">Haldi</div>
         <div class="timeline-when" style="color: var(--text-muted);">Shri Balkrishna Mangalam, Arni Road, Yavatmal</div>
         <p class="timeline-desc">Join us on Tuesday, 26th Jan 2027 for the auspicious Haldi ceremony.</p>
       </div>
 
       <div class="timeline-item">
-        <div class="timeline-when">02 &bull; &#128330; Wed, Jan 27, 2027 &bull; 10:05 AM</div>
+        <div class="timeline-when">03 &bull; &#128330; Wed, Jan 27, 2027 &bull; 10:05 AM</div>
         <div class="timeline-title">Wedding Ceremony</div>
         <div class="timeline-when" style="color: var(--text-muted);">Shri Balkrishna Mangalam, Arni Road, Wadgaon Road, Yavatmal</div>
         <p class="timeline-desc">Your gracious presence is requested on Wednesday, 27th Jan 2027 at 10:05 AM to bless the couple.</p>
       </div>
     </section>
+    </div>
+    </section>
 
+    <section class="page-bloom" id="page-jasmine">
+      <canvas id="jasmine-canvas" aria-hidden="true"></canvas>
+      <div class="bloom-inner">
     <section class="card">
       <p class="eyebrow">Venue</p>
       <h2 class="serif-heading">Shri Balkrishna Mangalam</h2>
@@ -630,12 +829,13 @@
       <div class="script-title" style="font-size: 2.6rem; margin-top: 6px;">Nitin &amp; Akanksha</div>
       <p class="date-pill" style="margin-top: 6px;">27 &middot; 01 &middot; 2027 &middot; YAVATMAL</p>
     </div>
+    </div>
+    </section>
   </main>
 
   <script>
     const audioEl = document.getElementById('bg-audio');
     const toggleBtn = document.getElementById('toggle-music-btn');
-    const musicLabel = document.getElementById('music-label');
     let isPlaying = false;
 
     async function playMusic() {
@@ -643,9 +843,7 @@
       toggleBtn.textContent = 'Pause';
       try {
         await audioEl.play();
-        musicLabel.textContent = '♫ Ullam Paadum';
       } catch (_) {
-        musicLabel.textContent = '♫ Ullam Paadum (Tap Play)';
       }
     }
 
@@ -849,6 +1047,968 @@
     });
 
     renderResponses();
+  </script>
+  <script>
+(function () {
+  const cover = document.getElementById('cover');
+  const canvas = document.getElementById('tulip-canvas');
+  if (!cover || !canvas) return;
+  const ctx = canvas.getContext('2d');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FOG = [247, 228, 233];
+  const PALETTES = [
+    ['#5e1325', '#8c233c', '#b8455f'],
+    ['#7a1c32', '#a52a47', '#cf5b75'],
+    ['#a8324f', '#d1566f', '#ea8ea1'],
+    ['#d9708a', '#ee9bb0', '#f8c6d1'],
+    ['#eebdc9', '#f8dbe2', '#fff1f4'],
+    ['#c43f62', '#e8708c', '#f6a7b8']
+  ];
+  const PICK = [0, 0, 1, 1, 2, 2, 3, 4, 5];
+  const GREENS = ['#2f6a44', '#3f7d52', '#4f8c5d'];
+
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  function mix(hex, amt) {
+    const n = parseInt(hex.slice(1), 16);
+    const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    return 'rgb(' + c.map((v, i) => Math.round(v + (FOG[i] - v) * amt)).join(',') + ')';
+  }
+
+  let W = 0, H = 0, k = 1, tulips = [], petals = [], raf = 0, last = 0;
+  const t0 = performance.now();
+
+  function newPetal(init) {
+    const pal = PALETTES[PICK[Math.floor(Math.random() * PICK.length)]];
+    return {
+      x: rand(0, W), y: init ? rand(-H, 0) : rand(-40, -10),
+      s: rand(5, 10) * Math.sqrt(k), vy: rand(20, 40), vx: rand(-8, 8),
+      rot: rand(0, 6.28), vr: rand(-1.2, 1.2), flip: rand(0, 6.28),
+      col: pal[1]
+    };
+  }
+
+  function build(skipIntro) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = cover.clientWidth; H = cover.clientHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    k = clamp(W / 420, 0.85, 1.7);
+    const ROWS = 9;
+    tulips = [];
+    for (let r = 0; r < ROWS; r++) {
+      const d = r / (ROWS - 1);
+      const w = lerp(24, 66, d) * k;
+      const baseY = H * lerp(0.36, 1.05, d);
+      const minHead = H * lerp(0.05, 0.42, d);
+      const maxHead = baseY - H * lerp(0.07, 0.17, d);
+      const fog = (1 - d) * 0.5;
+      for (let x = -w * 0.5; x < W + w * 0.5; x += w * 0.95 * rand(0.8, 1.2)) {
+        const headY = lerp(minHead, maxHead, Math.pow(Math.random(), 0.85));
+        const pal = PALETTES[PICK[Math.floor(Math.random() * PICK.length)]];
+        tulips.push({
+          bx: x, by: baseY, h: baseY - headY, w, hh: w * 1.3,
+          delay: skipIntro ? -10 : rand(0, 1.6) + d * 0.7,
+          lean: rand(-0.1, 0.1), curve: rand(-1, 1), phase: rand(0, 6.28),
+          side: mix(pal[0], fog), mid: mix(pal[1], fog), hl: mix(pal[2], fog),
+          stem: mix(GREENS[Math.floor(Math.random() * 3)], fog),
+          leaf: mix(GREENS[Math.floor(Math.random() * 3)], fog),
+          leafDir: Math.random() < 0.5 ? 1 : -1
+        });
+      }
+    }
+    petals = [];
+    if (!reduceMotion) for (let i = 0; i < 16; i++) petals.push(newPetal(true));
+  }
+
+  function leaf(ax, ay, dir, len, wind, col) {
+    const tx = ax + dir * len * 0.45 + wind * len * 0.12, ty = ay - len * 0.9;
+    ctx.beginPath();
+    ctx.moveTo(ax, ay);
+    ctx.quadraticCurveTo(ax + dir * len * 0.62, ay - len * 0.2, tx, ty);
+    ctx.quadraticCurveTo(ax + dir * len * 0.08, ay - len * 0.55, ax, ay);
+    ctx.fillStyle = col;
+    ctx.fill();
+  }
+
+  function drawTulip(tu, t) {
+    const g = easeOut((t - tu.delay) / 2.4);
+    if (g <= 0) return;
+    const L = tu.h * g;
+    const wind = Math.sin(t * 0.9 + tu.bx * 0.005 + tu.phase * 0.4) * 0.6 + Math.sin(t * 1.7 + tu.bx * 0.012) * 0.25;
+    const tx = (tu.lean + (reduceMotion ? 0 : wind * 0.05)) * L;
+    const cx = tx * 0.2 + tu.curve * L * 0.06, cy = -L * 0.55;
+    const w = tu.w, hh = tu.hh;
+
+    ctx.save();
+    ctx.translate(tu.bx, tu.by);
+
+    const leafLen = Math.min(tu.h * 0.5, w * 3.4) * easeOut(g * 1.3);
+    [[0.08, tu.leafDir], [0.15, -tu.leafDir]].forEach(([u, dir]) => {
+      const ax = 2 * (1 - u) * u * cx + u * u * tx;
+      const ay = 2 * (1 - u) * u * cy - u * u * L;
+      leaf(ax, ay, dir, leafLen * (dir === tu.leafDir ? 1 : 0.8), reduceMotion ? 0 : wind, tu.leaf);
+    });
+
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(cx, cy, tx, -L);
+    ctx.strokeStyle = tu.stem;
+    ctx.lineWidth = Math.max(1.4, w * 0.075);
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    const rot = Math.atan2(tx - cx, -(-L - cy));
+    const open = easeOut((g - 0.5) / 0.5);
+    const hs = 0.3 + 0.7 * easeOut(g / 0.8);
+    ctx.translate(tx, -L);
+    ctx.rotate(rot);
+    ctx.scale(hs * (0.72 + 0.28 * open), hs);
+
+    ctx.fillStyle = tu.side;
+    const splay = 0.03 + 0.3 * open;
+    [-1, 1].forEach((dir) => {
+      ctx.save();
+      ctx.scale(dir, 1);
+      ctx.rotate(splay);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(w * 0.58, -hh * 0.04, w * 0.6, -hh * 0.62, w * 0.2, -hh * 0.98);
+      ctx.bezierCurveTo(w * 0.14, -hh * 0.66, w * 0.03, -hh * 0.3, 0, 0);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    ctx.fillStyle = tu.mid;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(-w * 0.4, -hh * 0.08, -w * 0.38, -hh * 0.62, 0, -hh * 1.05);
+    ctx.bezierCurveTo(w * 0.38, -hh * 0.62, w * 0.4, -hh * 0.08, 0, 0);
+    ctx.fill();
+
+    ctx.globalAlpha = 0.55;
+    ctx.fillStyle = tu.hl;
+    ctx.beginPath();
+    ctx.ellipse(-w * 0.1, -hh * 0.52, w * 0.07, hh * 0.28, 0.1, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawPetals(t, dt) {
+    if (t < 3) return;
+    const fade = clamp((t - 3) / 2);
+    petals.forEach((p, i) => {
+      p.y += p.vy * dt;
+      p.x += (p.vx + Math.sin(t * 0.8 + i) * 14) * dt;
+      p.rot += p.vr * dt;
+      p.flip += dt * 2;
+      if (p.y > H + 20) petals[i] = newPetal(false);
+      ctx.save();
+      ctx.globalAlpha = 0.85 * fade;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.scale(Math.max(0.25, Math.abs(Math.cos(p.flip))), 1);
+      ctx.fillStyle = p.col;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.s * 0.55, p.s, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+  }
+
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+    last = now;
+    const t = (now - t0) / 1000;
+    ctx.clearRect(0, 0, W, H);
+    tulips.forEach((tu) => drawTulip(tu, t));
+    drawPetals(t, dt);
+    raf = requestAnimationFrame(frame);
+  }
+
+  function drawStatic() {
+    ctx.clearRect(0, 0, W, H);
+    tulips.forEach((tu) => drawTulip(tu, 100));
+  }
+
+  build(false);
+  if (reduceMotion) {
+    build(true);
+    drawStatic();
+  } else if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+      } else {
+        cancelAnimationFrame(raf); raf = 0;
+      }
+    }).observe(cover);
+  } else {
+    raf = requestAnimationFrame(frame);
+  }
+
+  let rt;
+  window.addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => {
+      if (cover.clientWidth === W && Math.abs(cover.clientHeight - H) < 140) return;
+      build((performance.now() - t0) / 1000 > 5);
+      if (reduceMotion) drawStatic();
+    }, 150);
+  });
+})();
+  </script>
+  <script>
+window.FX = (function () {
+  const TAU = Math.PI * 2;
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  const pick = (n) => Math.floor(Math.random() * n);
+  const rgb = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+  const mx = (a, b, t) => { const A = rgb(a), B = rgb(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',') + ')'; };
+  const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+
+  function leaf(c1, c2) {
+    const cv = mk(80, 160), c = cv.getContext('2d');
+    const g = c.createLinearGradient(0, 0, 80, 0);
+    g.addColorStop(0, c1); g.addColorStop(1, c2);
+    c.fillStyle = g;
+    c.beginPath(); c.moveTo(40, 158);
+    c.bezierCurveTo(-8, 112, 0, 40, 40, 4);
+    c.bezierCurveTo(80, 40, 88, 112, 40, 158);
+    c.fill();
+    c.strokeStyle = 'rgba(255,255,255,0.28)'; c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(40, 156); c.quadraticCurveTo(38, 80, 40, 14); c.stroke();
+    return cv;
+  }
+
+  function petals(cols) {
+    let list = [];
+    const make = (env, init) => ({
+      x: rand(0, env.W), y: init ? rand(-env.H, 0) : rand(-40, -10), s: rand(5, 9) * Math.sqrt(env.k),
+      vy: rand(18, 36), vx: rand(-8, 8), rot: rand(0, TAU), vr: rand(-1.2, 1.2), flip: rand(0, TAU), col: cols[pick(cols.length)]
+    });
+    return {
+      fill(env) { if (!list.length && !env.reduce) for (let i = 0; i < 14; i++) list.push(make(env, true)); },
+      draw(env, t, dt) {
+        if (env.reduce || t < 3.5) return;
+        const ctx = env.ctx, fade = clamp((t - 3.5) / 2);
+        list.forEach((p, i) => {
+          p.y += p.vy * dt; p.x += (p.vx + Math.sin(t * 0.8 + i) * 14) * dt; p.rot += p.vr * dt; p.flip += dt * 2;
+          if (p.y > env.H + 20) list[i] = make(env, false);
+          ctx.save();
+          ctx.globalAlpha = 0.9 * fade; ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.scale(Math.max(0.25, Math.abs(Math.cos(p.flip))), 1);
+          ctx.fillStyle = p.col; ctx.shadowColor = 'rgba(170,90,115,0.3)'; ctx.shadowBlur = 3;
+          ctx.beginPath(); ctx.ellipse(0, 0, p.s * 0.55, p.s, 0, 0, TAU); ctx.fill();
+          ctx.restore();
+        });
+      }
+    };
+  }
+
+  // Runs a scene on a canvas: sizing, loop, visibility pause, and layout rebuilds that keep existing flowers.
+  function stage(sec, canvas, card, scene) {
+    const ctx = canvas.getContext('2d');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const env = { ctx, reduce, W: 0, H: 0, k: 1, box: null, outside: null, late: null, keep: false };
+    let cardH = 0, t0 = null, raf = 0, last = 0;
+    const elapsed = () => (t0 === null ? 0 : (performance.now() - t0) / 1000);
+
+    function build(keep) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      env.W = sec.clientWidth; env.H = sec.clientHeight;
+      canvas.width = Math.round(env.W * dpr); canvas.height = Math.round(env.H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const sr = sec.getBoundingClientRect(), cr = card.getBoundingClientRect();
+      cardH = cr.height;
+      const b = env.box = { x0: cr.left - sr.left, y0: cr.top - sr.top, x1: cr.right - sr.left, y1: cr.bottom - sr.top };
+      env.outside = (x, y) => Math.hypot(Math.max(b.x0 - x, 0, x - b.x1), Math.max(b.y0 - y, 0, y - b.y1));
+      env.k = clamp(env.W / 420, 0.85, 1.5);
+      env.keep = keep;
+      const n = elapsed();
+      env.late = (a, c) => (reduce ? -10 : n + rand(a, c));
+      scene.build(env);
+    }
+    function paint(t, dt) { ctx.clearRect(0, 0, env.W, env.H); scene.draw(env, t, dt); }
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+      last = now;
+      paint((now - t0) / 1000, dt);
+      raf = requestAnimationFrame(frame);
+    }
+
+    build(false);
+    if (reduce) {
+      paint(100, 0);
+    } else if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          if (t0 === null) t0 = performance.now();
+          if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+        } else { cancelAnimationFrame(raf); raf = 0; }
+      }, { threshold: 0.15 }).observe(sec);
+    } else {
+      t0 = performance.now(); raf = requestAnimationFrame(frame);
+    }
+
+    let rt;
+    const rebuild = () => {
+      clearTimeout(rt);
+      rt = setTimeout(() => {
+        if (Math.abs(sec.clientWidth - env.W) < 2 && Math.abs(sec.clientHeight - env.H) < 8 && Math.abs(card.getBoundingClientRect().height - cardH) < 8) return;
+        build(t0 !== null || reduce);
+        if (reduce) paint(100, 0);
+      }, 120);
+    };
+    if ('ResizeObserver' in window) { const ro = new ResizeObserver(rebuild); ro.observe(sec); ro.observe(card); }
+    else window.addEventListener('resize', rebuild);
+  }
+
+  return { TAU, rand, clamp, ease, pick, rgb, mx, mk, leaf, petals, stage };
+})();
+  </script>
+  <script>
+(function () {
+  const sec = document.getElementById('page-two');
+  const canvas = document.getElementById('rose-canvas');
+  const card = sec && sec.querySelector('.page-two-card');
+  if (!sec || !canvas || !card) return;
+  const { TAU, rand, clamp, ease, pick, rgb, mx, mk } = FX;
+
+  // e = edge, m = mid, d = deep, s = shadow
+  const PAL = [
+    { e: '#ffffff', m: '#fcf0f3', d: '#f1d2da', s: '#c08a9b' },
+    { e: '#fde3ea', m: '#f6b4c6', d: '#e47f9d', s: '#a8405f' },
+    { e: '#f9c5d3', m: '#ee90af', d: '#d55a82', s: '#8f2a4c' },
+    { e: '#fff5f7', m: '#fbdde5', d: '#ecabbd', s: '#b86a82' }
+  ];
+  const WEIGHTS = [0, 0, 0, 1, 1, 2, 2, 3];
+  const RS = 160;
+
+  function petal(c, ang, r0, p, pal, ring) {
+    const t = ring / 3;
+    c.save();
+    c.translate(RS, RS); c.rotate(ang); c.translate(0, -r0);
+    const g = c.createRadialGradient(0, p * 0.7, p * 0.05, 0, -p * 0.1, p * 1.25);
+    g.addColorStop(0, mx(pal.d, pal.s, 0.25 + t * 0.3));
+    g.addColorStop(0.5, mx(pal.m, pal.d, t * 0.6));
+    g.addColorStop(1, mx(pal.e, pal.m, t * 0.5));
+    c.shadowColor = 'rgba(' + rgb(pal.s).join(',') + ',0.35)';
+    c.shadowBlur = p * 0.22; c.shadowOffsetY = p * 0.06;
+    c.fillStyle = g;
+    c.beginPath();
+    c.moveTo(0, p * 0.8);
+    c.bezierCurveTo(-p * 1.1, p * 0.45, -p * 1.15, -p * 0.75, -p * 0.35, -p * 0.95);
+    c.quadraticCurveTo(0, -p * 0.82, p * 0.35, -p * 0.95);
+    c.bezierCurveTo(p * 1.15, -p * 0.75, p * 1.1, p * 0.45, 0, p * 0.8);
+    c.closePath();
+    c.fill();
+    c.shadowColor = 'transparent';
+    c.strokeStyle = 'rgba(' + rgb(pal.s).join(',') + ',0.28)';
+    c.lineWidth = Math.max(1, p * 0.025);
+    c.stroke();
+    c.restore();
+  }
+
+  // one canvas per petal ring (outer to inner) so each ring can unfold on its own
+  function roseSprite(pal) {
+    const out = [0, 1, 2, 3].map(() => mk(RS * 2, RS * 2));
+    [[6, 0.52, 0.5], [5, 0.36, 0.36], [4, 0.22, 0.26], [3, 0.12, 0.17]].forEach(([n, r, p], i) => {
+      const c = out[i].getContext('2d'), off = rand(0, TAU);
+      for (let j = 0; j < n; j++) {
+        petal(c, off + (j / n) * TAU + rand(-0.12, 0.12), r * RS * rand(0.97, 1.03), p * RS * rand(0.94, 1.06), pal, i);
+      }
+    });
+    const c = out[3].getContext('2d');
+    c.strokeStyle = 'rgba(' + rgb(pal.s).join(',') + ',0.5)'; c.lineWidth = 1.6;
+    for (let j = 0; j < 3; j++) {
+      const a = rand(0, TAU);
+      c.beginPath(); c.arc(RS + rand(-4, 4), RS + rand(-4, 4), RS * (0.03 + j * 0.03), a, a + 3.6); c.stroke();
+    }
+    return out;
+  }
+
+  function flowerSprite(pal) {
+    const cv = mk(64, 64), c = cv.getContext('2d');
+    for (let i = 0; i < 5; i++) {
+      c.save(); c.translate(32, 32); c.rotate((i / 5) * TAU);
+      const g = c.createRadialGradient(0, -6, 1, 0, -14, 16);
+      g.addColorStop(0, pal[1]); g.addColorStop(1, pal[0]);
+      c.fillStyle = g; c.strokeStyle = 'rgba(190,120,140,0.35)'; c.lineWidth = 0.8;
+      c.beginPath(); c.moveTo(0, -3);
+      c.bezierCurveTo(-11, -8, -11, -26, -3, -28);
+      c.quadraticCurveTo(0, -25, 3, -28);
+      c.bezierCurveTo(11, -26, 11, -8, 0, -3);
+      c.fill(); c.stroke(); c.restore();
+    }
+    c.fillStyle = pal[2]; c.beginPath(); c.arc(32, 32, 4.5, 0, TAU); c.fill();
+    c.fillStyle = '#f3d27a';
+    for (let i = 0; i < 6; i++) { c.beginPath(); c.arc(32 + Math.cos(i * 1.047) * 7, 32 + Math.sin(i * 1.047) * 7, 1.3, 0, TAU); c.fill(); }
+    return cv;
+  }
+
+  function spraySprite() {
+    const cv = mk(220, 300), c = cv.getContext('2d');
+    const bx = 110, by = 296, bend = rand(-40, 40), tx = 110 + bend, ty = 20;
+    c.strokeStyle = '#86ab90'; c.lineWidth = 1.4; c.lineCap = 'round';
+    const pt = (u) => [(1 - u) * (1 - u) * bx + 2 * (1 - u) * u * (bx + bend * 1.6) + u * u * tx, (1 - u) * (1 - u) * by + 2 * (1 - u) * u * 160 + u * u * ty];
+    const dot = (x, y, r) => {
+      c.fillStyle = Math.random() < 0.25 ? '#fbd5de' : '#ffffff';
+      c.shadowColor = 'rgba(170,90,115,0.4)'; c.shadowBlur = 3;
+      c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill();
+    };
+    c.beginPath(); c.moveTo(bx, by); c.quadraticCurveTo(bx + bend * 1.6, 160, tx, ty); c.stroke();
+    [0.3, 0.42, 0.55, 0.68, 0.8, 0.92].forEach((u, i) => {
+      const [x, y] = pt(u), s = i % 2 ? 1 : -1, len = rand(30, 52) * (1.1 - u * 0.5);
+      const ex = x + s * len * 0.8, ey = y - len * 0.55;
+      c.shadowColor = 'transparent';
+      c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + s * len * 0.5, y - len * 0.1, ex, ey); c.stroke();
+      for (let j = 0; j < 4; j++) dot(ex + rand(-7, 7), ey + rand(-7, 7), rand(1.6, 3));
+    });
+    for (let j = 0; j < 5; j++) dot(tx + rand(-7, 7), ty + rand(-7, 7), rand(1.8, 3.2));
+    return cv;
+  }
+
+  const roseSets = [];
+  PAL.forEach((p) => roseSets.push(roseSprite(p), roseSprite(p)));
+  const leafSprites = [FX.leaf('#2f6a44', '#5a9a68'), FX.leaf('#3b7a50', '#7fb08a'), FX.leaf('#587f5e', '#9cc3a2')];
+  const flowerSprites = [
+    flowerSprite(['#ffffff', '#fbeaee', '#f2a7bb']),
+    flowerSprite(['#fde3ea', '#f6b4c6', '#e0708f']),
+    flowerSprite(['#ffffff', '#fdeef1', '#f6c56f'])
+  ];
+  const spraySprites = [spraySprite(), spraySprite(), spraySprite(), spraySprite()];
+  const fall = FX.petals(['#f9c5d3', '#ffffff', '#f1a2bb', '#fdeff2']);
+  let roses = [], leaves = [], sprays = [], flowers = [];
+
+  function build(env) {
+    const { W, H, k, outside } = env;
+    if (!env.keep) { roses = []; leaves = []; sprays = []; flowers = []; }
+    else {
+      roses = roses.filter((r) => r.x < W + 0.3 * r.R && r.y < H + 0.3 * r.R && outside(r.x, r.y) >= r.R * 0.3);
+      const ok = new Set(roses);
+      leaves = leaves.filter((l) => ok.has(l.par));
+      sprays = sprays.filter((s) => ok.has(s.par));
+      flowers = flowers.filter((f) => f.x < W && f.y < H && outside(f.x, f.y) >= f.r);
+    }
+    const fresh = [];
+    [[150, 52, 76], [260, 32, 46], [320, 20, 29]].forEach(([tries, a, b]) => {
+      for (let i = 0; i < tries; i++) {
+        const R = rand(a, b) * k, x = rand(-0.3 * R, W + 0.3 * R), y = rand(-0.3 * R, H + 0.3 * R);
+        if (outside(x, y) < R * 0.3) continue;
+        if (roses.some((q) => Math.hypot(q.x - x, q.y - y) < (q.R + R) * 0.72)) continue;
+        const r = { x, y, R, set: roseSets[WEIGHTS[pick(WEIGHTS.length)] * 2 + pick(2)], delay: env.late(0.2, 2.6), rot: rand(0, TAU), dir: Math.random() < 0.5 ? -1 : 1, phase: rand(0, TAU) };
+        roses.push(r); fresh.push(r);
+      }
+    });
+    roses.sort((a, b) => a.R - b.R);
+    fresh.forEach((r) => {
+      const n = r.R > 45 * k ? 4 : 3;
+      for (let i = 0; i < n; i++) leaves.push({ par: r, x: r.x, y: r.y, ang: rand(0, TAU), len: r.R * rand(1.25, 1.75), img: leafSprites[pick(3)], delay: r.delay - 0.5, phase: rand(0, TAU) });
+      if (r.R > 30 * k && Math.random() < 0.45) sprays.push({ par: r, x: r.x, y: r.y, ang: rand(0, TAU), len: r.R * rand(1.8, 2.6), img: spraySprites[pick(4)], delay: r.delay + 0.3, phase: rand(0, TAU) });
+    });
+    for (let i = 0; i < 500 && flowers.length < 80; i++) {
+      const r = rand(9, 15) * k, x = rand(0, W), y = rand(0, H);
+      if (outside(x, y) < r) continue;
+      if (roses.some((q) => Math.hypot(q.x - x, q.y - y) < q.R * 0.85)) continue;
+      if (flowers.some((q) => Math.hypot(q.x - x, q.y - y) < (q.r + r) * 1.25)) continue;
+      flowers.push({ x, y, r, img: flowerSprites[pick(3)], rot: rand(0, TAU), delay: env.late(1.4, 3.2), phase: rand(0, TAU) });
+    }
+    fall.fill(env);
+  }
+
+  function draw(env, t, dt) {
+    const ctx = env.ctx, sw = (ph, sp, a) => (env.reduce ? 0 : Math.sin(t * sp + ph) * a);
+
+    leaves.forEach((l) => {
+      const g = ease((t - l.delay) / 1.4);
+      if (g <= 0) return;
+      ctx.save(); ctx.translate(l.x, l.y); ctx.rotate(l.ang + sw(l.phase, 0.7, 0.05));
+      ctx.drawImage(l.img, -l.len * 0.25 * g, -l.len * g, l.len * 0.5 * g, l.len * g);
+      ctx.restore();
+    });
+    sprays.forEach((s) => {
+      const g = ease((t - s.delay) / 1.6);
+      if (g <= 0) return;
+      const sc = (s.len / 300) * g;
+      ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.ang + sw(s.phase, 0.8, 0.06));
+      ctx.drawImage(s.img, -110 * sc, -296 * sc, 220 * sc, 300 * sc);
+      ctx.restore();
+    });
+
+    // blossoming: the core opens first, then each ring unfolds outward and unwinds
+    roses.forEach((r) => {
+      const p0 = t - r.delay;
+      if (p0 <= 0) return;
+      ctx.save(); ctx.translate(r.x, r.y);
+      for (let i = 0; i < 4; i++) {
+        const q = clamp((p0 - (3 - i) * 0.3) / 1.9);
+        if (q <= 0) continue;
+        const e = ease(q), s = r.R * 2 * (0.12 + 0.88 * e) * (1 + sw(r.phase + i * 0.9, 0.9, 0.025));
+        ctx.save();
+        ctx.globalAlpha = clamp(q * 3);
+        ctx.rotate(r.rot + (i % 2 ? 1 : -1) * r.dir * (1 - e) * (0.6 + i * 0.15) + sw(r.phase, 0.6, 0.04));
+        ctx.drawImage(r.set[i], -s / 2, -s / 2, s, s);
+        ctx.restore();
+      }
+      ctx.restore();
+    });
+
+    flowers.forEach((f) => {
+      const g = ease((t - f.delay) / 1.2);
+      if (g <= 0) return;
+      const s = f.r * 2 * g;
+      ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot + sw(f.phase, 0.9, 0.08)); ctx.globalAlpha = clamp(g * 2);
+      ctx.drawImage(f.img, -s / 2, -s / 2, s, s);
+      ctx.restore();
+    });
+    fall.draw(env, t, dt);
+  }
+
+  FX.stage(sec, canvas, card, { build, draw });
+})();
+  </script>
+  <script>
+(function () {
+  const sec = document.getElementById('page-five');
+  const canvas = document.getElementById('flora-canvas');
+  const card = sec && sec.querySelector('.page-five-card');
+  if (!sec || !canvas || !card) return;
+  const { TAU, rand, clamp, ease, pick, mx, mk } = FX;
+  const RS = 160;
+  const LOTUS = [
+    { base: '#fff8f6', mid: '#f8bcd0', tip: '#ec6f9b', ed: 'rgba(176,60,100,0.28)' },
+    { base: '#ffffff', mid: '#fde6ee', tip: '#f4b6cb', ed: 'rgba(190,100,130,0.25)' }
+  ];
+
+  // lotus: four petal rings, each on its own canvas so the flower can open ring by ring
+  function lotusSprite(pal) {
+    const out = [0, 1, 2, 3].map(() => mk(RS * 2, RS * 2));
+    [[8, 1.0, 0.3], [7, 0.8, 0.27], [6, 0.6, 0.24], [5, 0.4, 0.2]].forEach(([n, len, w], i) => {
+      const c = out[i].getContext('2d'), off = rand(0, TAU), L = len * RS, hw = w * RS;
+      for (let j = 0; j < n; j++) {
+        c.save(); c.translate(RS, RS); c.rotate(off + (j / n) * TAU + rand(-0.06, 0.06));
+        const g = c.createLinearGradient(0, 0, 0, -L);
+        g.addColorStop(0, pal.base); g.addColorStop(0.55, pal.mid); g.addColorStop(1, mx(pal.tip, '#b83a70', i * 0.15));
+        c.shadowColor = 'rgba(150,50,90,0.3)'; c.shadowBlur = L * 0.05; c.shadowOffsetY = L * 0.02;
+        c.fillStyle = g;
+        c.beginPath(); c.moveTo(0, 0);
+        c.bezierCurveTo(-hw * 1.1, -L * 0.25, -hw, -L * 0.72, 0, -L);
+        c.bezierCurveTo(hw, -L * 0.72, hw * 1.1, -L * 0.25, 0, 0);
+        c.fill();
+        c.shadowColor = 'transparent'; c.strokeStyle = pal.ed; c.lineWidth = 1.1; c.stroke();
+        c.strokeStyle = 'rgba(255,255,255,0.35)';
+        c.beginPath(); c.moveTo(0, -L * 0.1); c.quadraticCurveTo(hw * 0.1, -L * 0.5, 0, -L * 0.85); c.stroke();
+        c.restore();
+      }
+    });
+    const c = out[3].getContext('2d');
+    c.fillStyle = '#f2cf63';
+    for (let j = 0; j < 16; j++) { const a = (j / 16) * TAU; c.beginPath(); c.arc(RS + Math.cos(a) * RS * 0.15, RS + Math.sin(a) * RS * 0.15, RS * 0.028, 0, TAU); c.fill(); }
+    c.fillStyle = '#d9a83a'; c.beginPath(); c.arc(RS, RS, RS * 0.085, 0, TAU); c.fill();
+    c.fillStyle = '#b9892a';
+    for (let j = 0; j < 6; j++) { c.beginPath(); c.arc(RS + rand(-6, 6), RS + rand(-6, 6), 2, 0, TAU); c.fill(); }
+    return out;
+  }
+
+  function padSprite(c1, c2) {
+    const cv = mk(320, 320), c = cv.getContext('2d');
+    const g = c.createRadialGradient(160, 160, 10, 160, 160, 150);
+    g.addColorStop(0, c2); g.addColorStop(1, c1);
+    c.fillStyle = g; c.beginPath(); c.moveTo(160, 160); c.arc(160, 160, 150, 0.35, TAU - 0.35); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,0.25)'; c.lineWidth = 1.5;
+    for (let i = 0; i < 14; i++) {
+      const a = 0.35 + (i / 13) * (TAU - 0.7);
+      c.beginPath(); c.moveTo(160, 160); c.lineTo(160 + Math.cos(a) * 146, 160 + Math.sin(a) * 146); c.stroke();
+    }
+    c.strokeStyle = 'rgba(255,255,255,0.18)'; c.lineWidth = 3;
+    c.beginPath(); c.arc(160, 160, 147, 0.35, TAU - 0.35); c.stroke();
+    return cv;
+  }
+
+  function jasFlower() {
+    const cv = mk(64, 64), c = cv.getContext('2d');
+    c.shadowColor = 'rgba(150,90,110,0.35)'; c.shadowBlur = 3;
+    for (let i = 0; i < 7; i++) {
+      c.save(); c.translate(32, 32); c.rotate((i / 7) * TAU);
+      c.fillStyle = '#fffdfb'; c.strokeStyle = 'rgba(190,150,160,0.45)'; c.lineWidth = 0.7;
+      c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(-6, -8, -6, -20, 0, -28); c.bezierCurveTo(6, -20, 6, -8, 0, 0);
+      c.fill(); c.stroke(); c.restore();
+    }
+    c.shadowColor = 'transparent'; c.fillStyle = '#e9e38e'; c.beginPath(); c.arc(32, 32, 3.2, 0, TAU); c.fill();
+    return cv;
+  }
+
+  function jasBud() {
+    const cv = mk(24, 60), c = cv.getContext('2d');
+    const g = c.createLinearGradient(0, 60, 0, 0);
+    g.addColorStop(0, '#9cc3a2'); g.addColorStop(0.25, '#fffdfb'); g.addColorStop(0.8, '#fffdfb'); g.addColorStop(1, '#f4c9d6');
+    c.fillStyle = g; c.shadowColor = 'rgba(150,90,110,0.3)'; c.shadowBlur = 2;
+    c.beginPath(); c.moveTo(12, 58); c.bezierCurveTo(-2, 40, 2, 14, 12, 2); c.bezierCurveTo(22, 14, 26, 40, 12, 58); c.fill();
+    return cv;
+  }
+
+  function jasSpray(parts) {
+    const cv = mk(220, 300), c = cv.getContext('2d');
+    const bx = 110, by = 296, bend = rand(-45, 45), tx = 110 + bend, ty = 30;
+    const pt = (u) => [(1 - u) * (1 - u) * bx + 2 * (1 - u) * u * (bx + bend * 1.6) + u * u * tx, (1 - u) * (1 - u) * by + 2 * (1 - u) * u * 160 + u * u * ty];
+    c.strokeStyle = '#6f9a79'; c.lineWidth = 1.8; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(bx, by); c.quadraticCurveTo(bx + bend * 1.6, 160, tx, ty); c.stroke();
+    [0.2, 0.35, 0.5, 0.65, 0.8].forEach((u) => {
+      const [x, y] = pt(u);
+      [-1, 1].forEach((s) => { c.save(); c.translate(x, y); c.rotate(s * rand(0.9, 1.2)); c.drawImage(parts.leaf, -10, -40, 20, 40); c.restore(); });
+    });
+    [0.5, 0.64, 0.78, 0.9].forEach((u, i) => { const [x, y] = pt(u); c.drawImage(parts.flower, x + (i % 2 ? 10 : -10) - 13, y - 13, 26, 26); });
+    [-0.4, 0.4].forEach((a) => { c.save(); c.translate(tx, ty + 4); c.rotate(a); c.drawImage(parts.bud, -6, -30, 12, 30); c.restore(); });
+    return cv;
+  }
+
+  const lotusSets = [];
+  LOTUS.forEach((p) => lotusSets.push(lotusSprite(p), lotusSprite(p)));
+  const pads = [padSprite('#3f7d52', '#8cbb95'), padSprite('#4a8a5c', '#9ccaa3')];
+  const parts = { leaf: FX.leaf('#4a8a5c', '#7fb08a'), flower: jasFlower(), bud: jasBud() };
+  const sprayImgs = [0, 1, 2, 3].map(() => jasSpray(parts));
+  const fall = FX.petals(['#f7c3d3', '#ffffff', '#ee98b6', '#fffaf0']);
+  let lotuses = [], padsL = [], sprayL = [], flowers = [], strands = [];
+
+  function newStrand(env) {
+    const { W, H, k, box } = env;
+    const x = rand(0, W), inCard = x > box.x0 - 8 && x < box.x1 + 8;
+    const maxL = inCard ? box.y0 - 12 : H * 0.5;
+    if (maxL < 50) return null;
+    const L = rand(0.5, 1) * maxL, n = Math.floor(L / (17 * k)), bow = rand(-14, 14) * k, items = [];
+    for (let i = 0; i < n; i++) {
+      const u = (i + 0.5) / n, bud = Math.random() < 0.3;
+      items.push({ x: bow * Math.sin(u * Math.PI) + rand(-3, 3), y: u * L, bud, rot: bud ? Math.PI + rand(-0.8, 0.8) : rand(0, TAU), s: rand(15, 22) * k });
+    }
+    return { x, L, items, delay: env.late(0.8, 3), phase: rand(0, TAU) };
+  }
+
+  function build(env) {
+    const { W, H, k, outside } = env;
+    if (!env.keep) { lotuses = []; padsL = []; sprayL = []; flowers = []; strands = []; }
+    else {
+      lotuses = lotuses.filter((r) => r.x < W + 0.3 * r.R && r.y < H + 0.3 * r.R && outside(r.x, r.y) >= r.R * 0.3);
+      const ok = new Set(lotuses);
+      padsL = padsL.filter((p) => ok.has(p.par));
+      sprayL = sprayL.filter((p) => ok.has(p.par));
+      flowers = flowers.filter((f) => f.x < W && f.y < H && outside(f.x, f.y) >= f.r);
+      strands = strands.filter((s) => s.x < W);
+    }
+    const fresh = [];
+    [[130, 54, 78], [230, 34, 48]].forEach(([tries, a, b]) => {
+      for (let i = 0; i < tries; i++) {
+        const R = rand(a, b) * k, x = rand(-0.3 * R, W + 0.3 * R), y = rand(-0.3 * R, H + 0.3 * R);
+        if (outside(x, y) < R * 0.3) continue;
+        if (lotuses.some((q) => Math.hypot(q.x - x, q.y - y) < (q.R + R) * 0.8)) continue;
+        const r = { x, y, R, set: lotusSets[pick(4)], delay: env.late(0.2, 2.8), rot: rand(0, TAU), dir: Math.random() < 0.5 ? -1 : 1, phase: rand(0, TAU) };
+        lotuses.push(r); fresh.push(r);
+      }
+    });
+    lotuses.sort((a, b) => a.R - b.R);
+    fresh.forEach((r) => {
+      if (r.R > 40 * k && Math.random() < 0.65) padsL.push({ par: r, x: r.x + rand(-0.2, 0.2) * r.R, y: r.y + rand(-0.2, 0.2) * r.R, R: r.R * rand(1.25, 1.6), img: pads[pick(2)], rot: rand(0, TAU), delay: r.delay - 0.6, phase: rand(0, TAU) });
+      if (Math.random() < 0.55) sprayL.push({ par: r, x: r.x, y: r.y, ang: rand(0, TAU), len: r.R * rand(1.8, 2.6), img: sprayImgs[pick(4)], delay: r.delay + 0.3, phase: rand(0, TAU) });
+    });
+    for (let i = 0; i < 500 && flowers.length < 90; i++) {
+      const r = rand(8, 13) * k, x = rand(0, W), y = rand(0, H);
+      if (outside(x, y) < r) continue;
+      if (lotuses.some((q) => Math.hypot(q.x - x, q.y - y) < q.R * 0.85)) continue;
+      if (flowers.some((q) => Math.hypot(q.x - x, q.y - y) < (q.r + r) * 1.25)) continue;
+      flowers.push({ x, y, r, rot: rand(0, TAU), delay: env.late(1.4, 3.4), phase: rand(0, TAU) });
+    }
+    const want = Math.round(W / 110);
+    for (let i = 0; i < want * 3 && strands.length < want; i++) { const s = newStrand(env); if (s) strands.push(s); }
+    fall.fill(env);
+  }
+
+  function draw(env, t, dt) {
+    const ctx = env.ctx, sw = (ph, sp, a) => (env.reduce ? 0 : Math.sin(t * sp + ph) * a);
+
+    padsL.forEach((p) => {
+      const g = ease((t - p.delay) / 1.6);
+      if (g <= 0) return;
+      const s = p.R * 2 * g;
+      ctx.save(); ctx.translate(p.x, p.y + sw(p.phase, 0.7, 2)); ctx.rotate(p.rot + sw(p.phase, 0.3, 0.03)); ctx.globalAlpha = clamp(g * 2);
+      ctx.drawImage(p.img, -s / 2, -s / 2, s, s);
+      ctx.restore();
+    });
+    sprayL.forEach((s) => {
+      const g = ease((t - s.delay) / 1.6);
+      if (g <= 0) return;
+      const sc = (s.len / 300) * g;
+      ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.ang + sw(s.phase, 0.8, 0.06));
+      ctx.drawImage(s.img, -110 * sc, -296 * sc, 220 * sc, 300 * sc);
+      ctx.restore();
+    });
+
+    // lotus blossoming: centre first, then each ring of petals opens outward
+    lotuses.forEach((r) => {
+      const p0 = t - r.delay;
+      if (p0 <= 0) return;
+      ctx.save(); ctx.translate(r.x, r.y);
+      for (let i = 0; i < 4; i++) {
+        const q = clamp((p0 - (3 - i) * 0.35) / 2.2);
+        if (q <= 0) continue;
+        const e = ease(q), s = r.R * 2 * (0.1 + 0.9 * e) * (1 + sw(r.phase + i, 0.8, 0.03));
+        ctx.save();
+        ctx.globalAlpha = clamp(q * 3);
+        ctx.rotate(r.rot + (i % 2 ? 1 : -1) * r.dir * (1 - e) * 0.5 + sw(r.phase, 0.5, 0.03));
+        ctx.drawImage(r.set[i], -s / 2, -s / 2, s, s);
+        ctx.restore();
+      }
+      ctx.restore();
+    });
+
+    // hanging jasmine garlands: flowers appear one after another from the top
+    strands.forEach((s) => {
+      const g0 = t - s.delay;
+      if (g0 <= 0) return;
+      ctx.save(); ctx.translate(s.x, -4); ctx.rotate(sw(s.phase, 0.7, 0.035));
+      ctx.strokeStyle = '#8fb094'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(0, 0);
+      for (let i = 0; i < s.items.length && g0 > i * 0.1; i++) ctx.lineTo(s.items[i].x, s.items[i].y);
+      ctx.stroke();
+      for (let i = 0; i < s.items.length; i++) {
+        const a = ease((g0 - i * 0.1) / 0.6);
+        if (a <= 0) break;
+        const it = s.items[i], z = it.s * a;
+        ctx.save(); ctx.translate(it.x, it.y); ctx.rotate(it.rot); ctx.globalAlpha = clamp(a * 2);
+        if (it.bud) ctx.drawImage(parts.bud, -z * 0.2, -z * 0.5, z * 0.4, z);
+        else ctx.drawImage(parts.flower, -z / 2, -z / 2, z, z);
+        ctx.restore();
+      }
+      ctx.restore();
+    });
+
+    flowers.forEach((f) => {
+      const g = ease((t - f.delay) / 1.2);
+      if (g <= 0) return;
+      const s = f.r * 2 * g;
+      ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot + sw(f.phase, 0.9, 0.08)); ctx.globalAlpha = clamp(g * 2);
+      ctx.drawImage(parts.flower, -s / 2, -s / 2, s, s);
+      ctx.restore();
+    });
+    fall.draw(env, t, dt);
+  }
+
+  FX.stage(sec, canvas, card, { build, draw });
+})();
+  </script>
+  <script>
+(function () {
+  const { TAU, rand, clamp, ease, pick, mk } = FX;
+  const D = (w, h, fn) => { const c = mk(w, h), x = c.getContext('2d'); fn(x); return c; };
+  const vg = (c, h, stops) => { const g = c.createLinearGradient(0, h, 0, 0); stops.forEach(([o, col]) => g.addColorStop(o, col)); return g; };
+
+  // ---------- sprites (all stems/leaves/buds point up from their bottom-centre) ----------
+  const leafS = (w, h, c1, c2) => D(w, h, (c) => {
+    const g = c.createLinearGradient(0, 0, w, 0); g.addColorStop(0, c1); g.addColorStop(1, c2);
+    c.fillStyle = g; c.beginPath(); c.moveTo(w / 2, h - 1);
+    c.bezierCurveTo(-w * 0.3, h * 0.7, w * 0.05, h * 0.2, w / 2, 1);
+    c.bezierCurveTo(w * 0.95, h * 0.2, w * 1.3, h * 0.7, w / 2, h - 1); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,0.3)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(w / 2, h - 3); c.lineTo(w / 2, h * 0.08); c.stroke();
+  });
+  const leaves = { lily: leafS(26, 120, '#3c7a4e', '#74a67c'), strap: leafS(18, 150, '#3f7d52', '#86b690'), jas: leafS(44, 72, '#4a8a5c', '#8dbb95') };
+
+  const LILY = [
+    { c: '#eef0b8', m: '#fff5f7', e: '#fbd0dc', v: 'rgba(228,110,150,0.55)', sp: '#b8305a' },
+    { c: '#f3e58f', m: '#f3a0bd', e: '#fde3eb', v: 'rgba(170,40,90,0.5)', sp: '#8f1f48' }
+  ];
+  function lilySet(pal) {
+    const L = [mk(200, 200), mk(200, 200), mk(200, 200)];
+    const tepal = (c, ang, len) => {
+      c.save(); c.translate(100, 100); c.rotate(ang);
+      c.shadowColor = 'rgba(120,40,70,0.3)'; c.shadowBlur = 4;
+      const g = c.createLinearGradient(0, 0, 0, -len); g.addColorStop(0, pal.c); g.addColorStop(0.35, pal.m); g.addColorStop(1, pal.e);
+      c.fillStyle = g; c.beginPath(); c.moveTo(0, -4);
+      c.bezierCurveTo(-30, -26, -26, -len * 0.73, 0, -len); c.bezierCurveTo(26, -len * 0.73, 30, -26, 0, -4); c.fill();
+      c.shadowColor = 'transparent'; c.strokeStyle = pal.v; c.lineWidth = 2; c.beginPath(); c.moveTo(0, -8); c.lineTo(0, -len * 0.72); c.stroke();
+      c.fillStyle = pal.sp;
+      for (let i = 0; i < 14; i++) { const y = -rand(12, 55); c.beginPath(); c.arc(rand(-9, 9) * (1 - Math.abs(y) / 80), y, rand(0.9, 1.8), 0, TAU); c.fill(); }
+      c.restore();
+    };
+    for (let i = 0; i < 3; i++) { tepal(L[0].getContext('2d'), (i / 3) * TAU, 96); tepal(L[1].getContext('2d'), (i / 3 + 1 / 6) * TAU, 88); }
+    const c = L[2].getContext('2d'); c.translate(100, 100);
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * TAU + 0.2, r = rand(40, 52);
+      c.strokeStyle = '#e9e3b0'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a) * r, Math.sin(a) * r); c.stroke();
+      c.save(); c.translate(Math.cos(a) * r, Math.sin(a) * r); c.rotate(a); c.fillStyle = '#8a4a2a'; c.beginPath(); c.ellipse(0, 0, 8, 2.8, 0, 0, TAU); c.fill(); c.restore();
+    }
+    c.strokeStyle = '#a7c48a'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(0, 0); c.lineTo(8, -56); c.stroke();
+    c.fillStyle = '#d4527c'; c.beginPath(); c.arc(8, -57, 3.4, 0, TAU); c.fill();
+    return L;
+  }
+  const lilySets = LILY.map(lilySet);
+
+  const lilyBud = D(30, 84, (c) => {
+    c.fillStyle = vg(c, 84, [[0, '#8fbf94'], [0.3, '#cfe3c2'], [0.7, '#fbe0e8'], [1, '#f2a5bf']]);
+    c.beginPath(); c.moveTo(15, 83); c.bezierCurveTo(-4, 62, 2, 24, 15, 1); c.bezierCurveTo(28, 24, 34, 62, 15, 83); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,0.45)'; c.lineWidth = 1; c.beginPath(); c.moveTo(15, 80); c.lineTo(15, 8); c.stroke();
+  });
+  const tubBud = D(22, 56, (c) => {
+    c.fillStyle = vg(c, 56, [[0, '#a9c79a'], [0.3, '#fffdf6'], [0.8, '#fffdf6'], [1, '#f7d9e1']]);
+    c.shadowColor = 'rgba(150,100,110,0.3)'; c.shadowBlur = 2;
+    c.beginPath(); c.moveTo(11, 55); c.bezierCurveTo(1, 38, 3, 14, 11, 2); c.bezierCurveTo(19, 14, 21, 38, 11, 55); c.fill();
+  });
+  const tubFloret = D(70, 96, (c) => {
+    const g = c.createLinearGradient(24, 0, 46, 0); g.addColorStop(0, '#e6ead0'); g.addColorStop(0.5, '#fffdf8'); g.addColorStop(1, '#e6ead0');
+    c.fillStyle = g; c.shadowColor = 'rgba(150,100,110,0.3)'; c.shadowBlur = 3;
+    c.beginPath(); c.moveTo(32, 94); c.bezierCurveTo(31, 70, 26, 48, 22, 34); c.lineTo(48, 34); c.bezierCurveTo(44, 48, 39, 70, 38, 94); c.fill();
+    c.save(); c.translate(35, 32); c.scale(1, 0.62);
+    for (let i = 0; i < 6; i++) {
+      c.save(); c.rotate((i / 6) * TAU);
+      const pg = c.createRadialGradient(0, -6, 1, 0, -16, 20); pg.addColorStop(0, '#f7ecd0'); pg.addColorStop(1, '#ffffff');
+      c.fillStyle = pg; c.strokeStyle = 'rgba(210,160,175,0.5)'; c.lineWidth = 1;
+      c.beginPath(); c.ellipse(0, -17, 9.5, 17, 0, 0, TAU); c.fill(); c.stroke(); c.restore();
+    }
+    c.restore(); c.shadowColor = 'transparent'; c.fillStyle = '#e8d98a'; c.beginPath(); c.ellipse(35, 32, 3.4, 2.2, 0, 0, TAU); c.fill();
+  });
+  const jasF = D(64, 64, (c) => {
+    c.translate(32, 32); c.shadowColor = 'rgba(150,90,110,0.35)'; c.shadowBlur = 3;
+    [[9, 15, 8, 13], [7, 9, 6.5, 10]].forEach(([n, cy, rx, ry], k) => {
+      for (let i = 0; i < n; i++) {
+        c.save(); c.rotate((i / n) * TAU + k * 0.35); c.fillStyle = '#fffefb'; c.strokeStyle = 'rgba(190,150,160,0.4)'; c.lineWidth = 0.7;
+        c.beginPath(); c.ellipse(0, -cy, rx, ry, 0, 0, TAU); c.fill(); c.stroke(); c.restore();
+      }
+    });
+    c.shadowColor = 'transparent'; c.fillStyle = '#e7e8a0'; c.beginPath(); c.arc(0, 0, 3, 0, TAU); c.fill();
+  });
+  const jasBud = D(18, 44, (c) => {
+    c.fillStyle = vg(c, 44, [[0, '#9cc3a2'], [0.25, '#fffdfb'], [0.8, '#fffdfb'], [1, '#f4c9d6']]);
+    c.beginPath(); c.moveTo(9, 43); c.bezierCurveTo(-2, 30, 1, 10, 9, 1); c.bezierCurveTo(17, 10, 20, 30, 9, 43); c.fill();
+  });
+
+  // ---------- plants: a growing stem with leaves, buds and flowers placed along it ----------
+  const GREEN = { lily: '#4a8558', tub: '#6a9a6a', jas: '#7aa780' };
+
+  function makePlant(kind, ax, ay, a, L, k, env) {
+    const p = { kind, ax, ay, a, L, bow: rand(-0.14, 0.14), ph: rand(0, TAU), delay: env.late(0.1, 2.4), dur: 1.4 + L / 320, col: GREEN[kind], w: { lily: 3, tub: 2.2, jas: 1.3 }[kind] * k, items: [] };
+    const add = (o) => p.items.push(Object.assign({ side: 1, ang: 0.7, ped: 0, d: 0.9, rot: 0 }, o));
+    if (kind === 'lily') {
+      const n = Math.max(3, Math.floor((L * 0.65) / (24 * k)));
+      for (let i = 0; i < n; i++) { const u = 0.06 + (i / n) * 0.64; add({ z: 0, t: 'img', img: leaves.lily, u, side: i % 2 ? 1 : -1, ang: rand(0.5, 0.85), s: clamp(L * 0.3, 28 * k, 90 * k) * (1 - u * 0.45) * rand(0.8, 1) }); }
+      const set = lilySets[pick(2)], R = rand(28, 38) * k;
+      add({ z: 3, t: 'bloom', set, u: 1, s: R * 2, rot: rand(0, TAU), d: 2.4 });
+      if (L > 130 * k) [-1, 1].forEach((sd) => {
+        if (Math.random() < 0.7) add({ z: 3, t: 'bloom', set: lilySets[pick(2)], u: rand(0.7, 0.8), side: sd, ang: 0.95, ped: 12 * k, s: R * rand(1.0, 1.3), rot: rand(0, TAU), d: 2.4 });
+        else add({ z: 2, t: 'img', img: lilyBud, u: rand(0.72, 0.85), side: sd, ang: 0.55, ped: 7 * k, s: rand(36, 50) * k });
+      });
+      add({ z: 2, t: 'img', img: lilyBud, u: 0.94, side: -1, ang: 0.45, ped: 6 * k, s: rand(30, 40) * k });
+    } else if (kind === 'tub') {
+      for (let i = 0; i < 4; i++) add({ z: 0, t: 'img', img: leaves.strap, u: 0.02, side: i % 2 ? 1 : -1, ang: rand(0.2, 0.75), s: clamp(L * rand(0.4, 0.6), 50 * k, 150 * k), d: 1.2 });
+      const u0 = 0.42, n = Math.max(3, Math.floor((L * (0.97 - u0)) / (17 * k)));
+      for (let i = 0; i < n; i++) {
+        const u = u0 + (i / (n - 1)) * (0.97 - u0), top = u > 0.85;
+        add({ z: 2, t: 'img', img: top ? tubBud : tubFloret, u, side: i % 2 ? 1 : -1, ang: top ? 0.5 : 0.85, ped: 6 * k, s: (top ? 22 : 34) * k * (1 - (u - u0) * 0.4), d: 0.8 });
+      }
+      add({ z: 2, t: 'img', img: tubBud, u: 1, ang: 0, s: 18 * k });
+    } else {
+      const n = Math.max(4, Math.floor((L * 0.92) / (15 * k)));
+      for (let i = 0; i < n; i++) {
+        const u = 0.08 + (i / n) * 0.9;
+        [-1, 1].forEach((sd) => add({ z: 0, t: 'img', img: leaves.jas, u, side: sd, ang: 1.05, s: rand(15, 20) * k, d: 0.7 }));
+        if (i % 2 && u < 0.93) add({ z: 3, t: 'jf', u, side: i % 4 === 1 ? 1 : -1, ang: 0.8, ped: 6 * k, s: rand(16, 22) * k, rot: rand(0, TAU), d: 1.0 });
+      }
+      add({ z: 3, t: 'jf', u: 1, s: 20 * k, rot: rand(0, TAU) });
+      [-1, 1].forEach((sd) => add({ z: 2, t: 'img', img: jasBud, u: 0.96, side: sd, ang: 0.5, ped: 4 * k, s: 18 * k }));
+    }
+    p.items.sort((x, y) => x.z - y.z);
+    return p;
+  }
+
+  function drawPlant(env, p, t) {
+    const ctx = env.ctx, g = ease((t - p.delay) / p.dur);
+    if (g <= 0) return;
+    const sway = env.reduce ? 0 : Math.sin(t * 0.8 + p.ph) * 0.05, ca = Math.cos(p.a), sa = Math.sin(p.a);
+    const P = (u) => { const lat = (p.bow + sway) * u * u * p.L, al = p.L * u; return [p.ax + ca * al - sa * lat, p.ay + sa * al + ca * lat]; };
+    const A = (u) => { const [x0, y0] = P(Math.max(0, u - 0.02)), [x1, y1] = P(Math.min(1, u + 0.02)); return Math.atan2(y1 - y0, x1 - x0); };
+    ctx.lineCap = 'round'; ctx.strokeStyle = p.col; ctx.lineWidth = p.w;
+    ctx.beginPath(); ctx.moveTo(...P(0));
+    for (let i = 1; i <= 16; i++) ctx.lineTo(...P((g * i) / 16));
+    ctx.stroke();
+    p.items.forEach((it) => {
+      const s0 = p.delay + p.dur * it.u * 0.92, p0 = t - s0;
+      if (p0 <= 0) return;
+      const a = ease(p0 / it.d), th = A(it.u) + it.side * it.ang, [x, y] = P(it.u);
+      let ex = x, ey = y;
+      if (it.ped) {
+        ex = x + Math.cos(th) * it.ped * a; ey = y + Math.sin(th) * it.ped * a;
+        ctx.lineWidth = p.w * 0.6; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(ex, ey); ctx.stroke();
+      }
+      ctx.save(); ctx.translate(ex, ey);
+      if (it.t === 'bloom') {
+        for (let i = 0; i < 3; i++) {
+          const q = clamp((p0 - (2 - i) * 0.3) / 1.8);
+          if (q <= 0) continue;
+          const e = ease(q), s = it.s * (0.12 + 0.88 * e);
+          ctx.save(); ctx.globalAlpha = clamp(q * 3); ctx.rotate(it.rot + (i % 2 ? 1 : -1) * (1 - e) * 0.6 + (env.reduce ? 0 : Math.sin(t * 0.6 + p.ph) * 0.03));
+          ctx.drawImage(it.set[i], -s / 2, -s / 2, s, s); ctx.restore();
+        }
+      } else if (it.t === 'jf') {
+        const s = it.s * a; ctx.rotate(it.rot + (env.reduce ? 0 : Math.sin(t * 0.9 + p.ph) * 0.08)); ctx.globalAlpha = clamp(a * 2);
+        ctx.drawImage(jasF, -s / 2, -s / 2, s, s);
+      } else {
+        const s = it.s * a, r = it.img.width / it.img.height;
+        ctx.rotate(th + Math.PI / 2); ctx.globalAlpha = clamp(a * 2); ctx.drawImage(it.img, (-s * r) / 2, -s, s * r, s);
+      }
+      ctx.restore();
+    });
+  }
+
+  // ---------- scene: plants rise from the bottom edge, hang from the top edge and stand in the side margins ----------
+  function scene(secId, canvasId, mix, falling) {
+    const sec = document.getElementById(secId), canvas = document.getElementById(canvasId), card = sec && sec.querySelector('.bloom-inner');
+    if (!sec || !canvas || !card) return;
+    const fall = FX.petals(falling);
+    let plants = [];
+    const fits = (env, p) => {
+      const { box, outside, k, W, H } = env;
+      if (p.ax < 0 || p.ax > W) return false;
+      for (let i = 0; i <= 6; i++) {
+        const u = i / 6, x = p.ax + Math.cos(p.a) * p.L * u, y = p.ay + Math.sin(p.a) * p.L * u;
+        if (outside(x, y) < (i === 6 ? 34 : 12) * k) return false;
+        if (x < 0 || x > W) return false;
+      }
+      return true;
+    };
+    function build(env) {
+      const { W, H, k, box } = env;
+      plants = env.keep ? plants.filter((p) => fits(env, p)) : [];
+      const have = (z) => plants.filter((p) => p.z === z);
+      const add = (z, kind, ax, ay, a, want, gap) => {
+        if (have(z).some((q) => Math.abs(q.ax - ax) < gap * k && Math.abs(q.ay - ay) < 60 * k)) return;
+        for (let L = want; L >= 70 * k; L -= 12 * k) {
+          const p = { ax, ay, a, L, k, kind };
+          if (fits(env, p)) { const pl = makePlant(kind, ax, ay, a, L, k, env); pl.z = z; plants.push(pl); return; }
+        }
+      };
+      const kindOf = () => mix[pick(mix.length)];
+      const nB = clamp(Math.round(W / 80), 4, 16), nT = clamp(Math.round(W / 130), 3, 9);
+      for (let i = 0; have('b').length < nB && i < nB * 6; i++) add('b', kindOf(), rand(10, W - 10), H + 4, -Math.PI / 2 + rand(-0.1, 0.1), rand(170, 400) * k, 40);
+      for (let i = 0; have('t').length < nT && i < nT * 6; i++) add('t', 'jas', rand(10, W - 10), -4, Math.PI / 2 + rand(-0.1, 0.1), rand(160, 380) * k, 60);
+      [[0, box.x0], [box.x1, W]].forEach(([a0, a1], side) => {
+        if (a1 - a0 < 120) return;
+        const z = 'm' + side, nM = clamp(Math.round(H / 420), 1, 4);
+        for (let i = 0; have(z).length < nM && i < nM * 8; i++) add(z, kindOf(), rand(a0 + 30, a1 - 30), rand(H * 0.3, H * 0.95), -Math.PI / 2 + (side ? 1 : -1) * rand(0.05, 0.25), rand(150, 300) * k, 50);
+      });
+      plants.sort((a, b) => a.L - b.L);
+      fall.fill(env);
+    }
+    function draw(env, t, dt) {
+      plants.forEach((p) => drawPlant(env, p, t));
+      fall.draw(env, t, dt);
+    }
+    FX.stage(sec, canvas, card, { build, draw });
+  }
+
+  scene('page-lily', 'lily-canvas', ['lily', 'lily', 'lily', 'tub', 'jas'], ['#ffffff', '#fde3ea', '#f7c3d3', '#fffaf0']);
+  scene('page-tuberose', 'tuberose-canvas', ['tub', 'tub', 'tub', 'lily', 'jas'], ['#ffffff', '#fffaf0', '#f7e6e8', '#f2f6ee']);
+  scene('page-jasmine', 'jasmine-canvas', ['jas', 'jas', 'jas', 'tub', 'lily'], ['#ffffff', '#fffdf6', '#f7c3d3', '#fffaf0']);
+})();
   </script>
 </body>
 </html>
