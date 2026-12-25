@@ -704,7 +704,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold);box-s
   </div>
 
   <!-- Place your song file as ullam-paadum.mp3 in this same folder -->
-  <audio id="bg-audio" loop preload="metadata">
+  <audio id="bg-audio" loop autoplay preload="auto">
     <source src="ullam-paadum.mp3" type="audio/mpeg" />
     <source src="ullam-paadum-melody.wav" type="audio/wav" />
   </audio>
@@ -768,7 +768,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold);box-s
     </div>
   </section>
 
-  <main id="invitation-body">
+  <main id="invitation-body" class="locked">
     <section class="page-two" id="page-two">
       <canvas id="rose-canvas" aria-hidden="true"></canvas>
       <div class="page-two-inner">
@@ -997,6 +997,8 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold);box-s
       try {
         await audioEl.play();
       } catch (_) {
+        isPlaying = false;
+        toggleBtn.textContent = 'Play';
       }
     }
 
@@ -1017,6 +1019,24 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold);box-s
       bodyEl.classList.remove('locked');
       bodyEl.scrollIntoView({ behavior: 'smooth' });
     });
+
+    // Try to play as soon as the link opens. If the browser blocks it,
+    // start on the guest's first tap or key press anywhere on the page.
+    const unlockEvents = ['click', 'touchend', 'keydown'];
+    function stopWaiting() {
+      unlockEvents.forEach((n) => document.removeEventListener(n, unlock, true));
+    }
+    function unlock(e) {
+      if (toggleBtn.contains(e.target)) return stopWaiting();
+      playMusic();
+    }
+    unlockEvents.forEach((n) => document.addEventListener(n, unlock, true));
+    audioEl.addEventListener('playing', () => {
+      isPlaying = true;
+      toggleBtn.textContent = 'Pause';
+      stopWaiting();
+    });
+    playMusic();
 
     const weddingTarget = new Date('2027-01-27T10:05:00+05:30').getTime();
     function updateCountdown() {
